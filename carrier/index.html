@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PacificLine Freight container shipping schedule, TEU capacity quotes, and live slot reservations with an Open Agentic Web assistant.">
+    <title>PacificLine Freight · Container Sailings &amp; Slot Booking</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">PacificLine <span>Freight</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#schedule">Sailings</a>
+        <a href="#booking">Reserve Slot</a>
+        <a href="#assistant">Carrier Assistant</a>
+        <a href="../index.html">TradeMesh Hub</a>
+        <a href="../customs/index.html">ASEAN Customs Desk</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Open Agentic Web · Maritime Carrier Node</p>
+        <h1 id="welcome">Container sailings from Southeast Asia &amp; East Asia to Europe and US West Coast.</h1>
+        <p>Inspect live vessel departures, 20GP/40GP/40HC freight rates, and TEU capacity across Cat Lai (VNSGN), Singapore (SGSIN), and Yangshan (CNSHA).
+          Partner logistics desks query this carrier via its Agent-MCP bridge and reserve container slots with explicit user confirmation.</p>
+        <p class="note">Browser-native demo: bookings stay in local page memory for the current tab. Shippers are never billed online.</p>
+      </section>
+
+      <section id="schedule" aria-labelledby="schedule-heading">
+        <h2 id="schedule-heading">Live sailing schedule &amp; TEU capacity</h2>
+        <div class="filter-row">
+          <div class="field">
+            <label for="carrier-origin-filter">Origin port</label>
+            <select id="carrier-origin-filter">
+              <option value="">All origins</option>
+              <option value="VNSGN">Cat Lai, Ho Chi Minh (VNSGN)</option>
+              <option value="SGSIN">Pasir Panjang, Singapore (SGSIN)</option>
+              <option value="CNSHA">Yangshan, Shanghai (CNSHA)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="carrier-dest-filter">Destination port</label>
+            <select id="carrier-dest-filter">
+              <option value="">All destinations</option>
+              <option value="NLRTM">Rotterdam (NLRTM)</option>
+              <option value="DEHAM">Hamburg (DEHAM)</option>
+              <option value="USLAX">Los Angeles (USLAX)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sailing &amp; Vessel</th>
+                <th>Route</th>
+                <th>Schedule</th>
+                <th>20GP / 40GP / 40HC</th>
+                <th>Open TEU</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="sailings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section id="booking" aria-labelledby="booking-heading">
+          <h2 id="booking-heading">Reserve container slot</h2>
+          <div id="selected-quote-box" class="quote-box">Select a sailing to inspect live ocean freight and terminal handling fees.</div>
+          <form id="carrier-booking-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="booking-sailing">Sailing</label>
+                <select id="booking-sailing" required></select>
+              </div>
+              <div class="field">
+                <label for="booking-container">Container type</label>
+                <select id="booking-container" required></select>
+              </div>
+              <div class="field">
+                <label for="booking-qty">Container count</label>
+                <input id="booking-qty" type="number" min="1" max="20" value="1" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="booking-company">Shipper / Consignee company</label>
+                <input id="booking-company" type="text" maxlength="100" placeholder="Saigon Knitwear JSC" required>
+              </div>
+              <div class="field">
+                <label for="booking-email">Dispatch email</label>
+                <input id="booking-email" type="email" maxlength="100" placeholder="logistics@example.com" required>
+              </div>
+            </div>
+            <button type="submit">Reserve container slot</button>
+          </form>
+          <p id="carrier-form-status" class="status-banner" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="reservations" aria-labelledby="reservations-heading">
+          <h2 id="reservations-heading">Confirmed slot allocations</h2>
+          <ul id="carrier-reservations-list" class="reservations-list"></ul>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask PacificLine Freight</h2>
+        <p>Our browser-resident assistant searches sailings, compares TEU quotes, selects sailings in the form, and confirms container reservations with your approval.</p>
+        <p class="assistant-note">Bring your own key (Otari, OpenRouter, Gemini, or OpenAI) in settings below. Your key stays in browser local storage and only reaches your selected provider.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this stays visible, you can still use the form above directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings (BYOK)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p id="carrier-contact"></p>
+      <p class="note">Part of the <a href="../index.html">TradeMesh Open Agentic Web Federation</a> · Also connected to <a href="../customs/index.html">ASEAN Customs Desk</a>.</p>
+    </footer>
+  </body>
+</html>

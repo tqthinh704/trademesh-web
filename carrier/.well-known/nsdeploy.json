@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pacificline_carrier",
+      "front_man": "pacificline_assistant",
+      "aliases": [
+        "pacificline_carrier",
+        "pacificline_assistant"
+      ],
+      "url": "pacificline_carrier"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

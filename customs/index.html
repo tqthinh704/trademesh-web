@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ASEAN Customs & Trade Compliance Desk for HS tariff calculations, EVFTA/RCEP preferential duty rules, C/O requirements, and pre-check filings.">
+    <title>ASEAN Customs Desk · HS Tariffs &amp; Preferential Origin Clearance</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">ASEAN Customs <span>Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#schedules">HS Tariff Table</a>
+        <a href="#clearance">Pre-Check Calculator</a>
+        <a href="#assistant">Customs Assistant</a>
+        <a href="../index.html">TradeMesh Hub</a>
+        <a href="../carrier/index.html">PacificLine Carrier</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Open Agentic Web · Customs Compliance Node</p>
+        <h1 id="welcome">HS tariff schedules, EVFTA/RCEP duty savings, and customs clearance pre-checks.</h1>
+        <p>Evaluate MFN versus preferential tariffs under EVFTA (EUR.1 / REX) and RCEP, verify inspection &amp; brokerage charges, and pre-clear commercial invoices before container gate-in.</p>
+        <p class="note">Browser-native demo: pre-check filings remain in local tab state. No government customs portal credentials are collected.</p>
+      </section>
+
+      <section id="schedules" aria-labelledby="schedules-heading">
+        <h2 id="schedules-heading">HS code tariff &amp; document matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>HS Code</th>
+                <th>Description</th>
+                <th>Origin</th>
+                <th>MFN</th>
+                <th>EVFTA</th>
+                <th>RCEP</th>
+                <th>Fees</th>
+                <th>Certificate</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="hs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section id="clearance" aria-labelledby="clearance-heading">
+          <h2 id="clearance-heading">Duty calculator &amp; pre-check filing</h2>
+          <div id="customs-quote-box" class="quote-box">Select an HS code to compute preferential duties and clearance fees.</div>
+          <form id="customs-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="customs-hs">HS code</label>
+                <select id="customs-hs" required></select>
+              </div>
+              <div class="field">
+                <label for="customs-dest">Destination port</label>
+                <select id="customs-dest" required></select>
+              </div>
+              <div class="field">
+                <label for="customs-agreement">Trade agreement</label>
+                <select id="customs-agreement">
+                  <option value="EVFTA">EVFTA</option>
+                  <option value="RCEP">RCEP</option>
+                  <option value="MFN">MFN</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="customs-cif">Cargo CIF value (USD)</label>
+                <input id="customs-cif" type="number" min="100" max="5000000" value="35000" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="customs-shipper">Exporter / Shipper name</label>
+                <input id="customs-shipper" type="text" maxlength="100" placeholder="Saigon Knitwear JSC" required>
+              </div>
+              <div class="field">
+                <label for="customs-invoice">Commercial invoice reference</label>
+                <input id="customs-invoice" type="text" maxlength="60" placeholder="INV-2026-904" required>
+              </div>
+            </div>
+            <button type="submit">File customs pre-check</button>
+          </form>
+          <p id="customs-form-status" class="status-banner" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="filings" aria-labelledby="filings-heading">
+          <h2 id="filings-heading">Submitted clearance pre-checks</h2>
+          <ul id="customs-filings-list" class="filings-list"></ul>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask ASEAN Customs Desk</h2>
+        <p>Our assistant calculates EVFTA/RCEP/MFN duty rates, lists required certificates of origin, drafts your calculation on this page, and submits customs pre-checks with your confirmation.</p>
+        <p class="assistant-note">Bring your own key (Otari, OpenRouter, Gemini, or OpenAI) in settings below. Keys never leave your browser except to call your chosen provider.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this stays visible, you can still use the tariff calculator directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings (BYOK)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p id="customs-contact"></p>
+      <p class="note">Part of the <a href="../index.html">TradeMesh Open Agentic Web Federation</a> · Also connected to <a href="../carrier/index.html">PacificLine Freight</a>.</p>
+    </footer>
+  </body>
+</html>

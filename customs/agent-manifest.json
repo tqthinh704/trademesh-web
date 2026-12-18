@@ -1,0 +1,80 @@
+{
+  "brand": "ASEAN Customs Desk Assistant",
+  "networks": [
+    {
+      "name": "asean_customs",
+      "front_man": "customs_assistant",
+      "hocon": "./asean_customs.network.json",
+      "description": "Calculate HS tariff duties (EVFTA, RCEP, MFN), check required certificates, and file customs pre-checks.",
+      "tags": [
+        "agentified-website",
+        "customs-compliance",
+        "trademesh"
+      ],
+      "sample_queries": [
+        "What is the EVFTA duty and required certificate for HS 6109.10 shipped to NLRTM with CIF $40,000?",
+        "Populate the clearance calculator with HS 8504.40, DEHAM, EVFTA, CIF $65,000.",
+        "File a customs pre-check for HS 6109.10 to NLRTM under EVFTA (CIF $35,000) for Saigon Knitwear JSC, invoice INV-2026-904.",
+        "Can you handle bonded warehouse storage or vessel container booking?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local actions and cross-site tariff bridge only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "asean_customs",
+    "front_man": "customs_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0c6b58"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "asean_customs",
+        "front_man": "customs_assistant",
+        "aliases": [
+          "asean_customs",
+          "customs_assistant"
+        ],
+        "url": "asean_customs"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_customs_state",
+      "calculate_duty",
+      "draft_clearance_dossier",
+      "file_customs_precheck"
+    ]
+  }
+}

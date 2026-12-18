@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TradeMesh Export Desk connects origin drayage & export bookings with live maritime sailings (PacificLine) and preferential tariff calculation (ASEAN Customs) over the Open Agentic Web.">
+    <title>TradeMesh · Cross-Border Export Federation on Open Agentic Web</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">TradeMesh <span>Export Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#corridors">Corridors</a>
+        <a href="#booking">Book Shipment</a>
+        <a href="#assistant">Agent Coordinator</a>
+        <a href="./carrier/index.html">PacificLine Carrier</a>
+        <a href="./customs/index.html">ASEAN Customs Desk</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Open Agentic Web · 3-Site Multi-Agent Logistics Mesh</p>
+        <h1 id="welcome">Coordinate export shipments, vessel sailings, and EVFTA customs clearance in one browser-resident mesh.</h1>
+        <p>TradeMesh connects three independent Open Agentic Websites running in your browser: this Export Coordination Hub,
+          <a href="./carrier/index.html">PacificLine Freight</a> (ocean vessel schedules &amp; TEU slots), and
+          <a href="./customs/index.html">ASEAN Customs Desk</a> (HS tariffs, EVFTA/RCEP duty savings &amp; pre-checks).
+          Zero server-side LLM proxies: bring your own provider key in settings, review cross-site partner consent prompts, and confirm irreversible bookings in human-readable dialogs.</p>
+        <div class="mesh-cards">
+          <div class="mesh-card">
+            <h3>1. TradeMesh Export Hub (This Site)</h3>
+            <p>3 local agents (<code>trademesh_concierge</code>, <code>booking_specialist</code>, <code>compliance_coordinator</code>) manage origin drayage, FOB/CIF/DDP quotes, and confirmed export bookings.</p>
+          </div>
+          <div class="mesh-card">
+            <h3>2. PacificLine Freight</h3>
+            <p>Independent maritime carrier exposing live VNSGN/SGSIN/CNSHA sailings, 20GP/40GP/40HC rates, and open TEU capacity over Agent-MCP bridges.</p>
+            <a class="card-link" href="./carrier/index.html">Open PacificLine Freight -&gt;</a>
+          </div>
+          <div class="mesh-card">
+            <h3>3. ASEAN Customs Desk</h3>
+            <p>Independent customs broker calculating MFN vs. EVFTA/RCEP preferential duty, EUR.1/REX documents, and clearance pre-checks.</p>
+            <a class="card-link" href="./customs/index.html">Open ASEAN Customs Desk -&gt;</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="corridors" aria-labelledby="corridors-heading">
+        <h2 id="corridors-heading">Export corridors &amp; origin coordination rates</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Corridor</th>
+                <th>Trade Lane</th>
+                <th>Est. Sea Transit</th>
+                <th>Origin Drayage</th>
+                <th>Export Docs Fee</th>
+                <th>Carrier Sailings</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="corridors-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section id="booking" aria-labelledby="booking-heading">
+          <h2 id="booking-heading">Stage &amp; confirm export shipment</h2>
+          <div id="hub-quote-box" class="quote-box">Select a corridor to inspect origin drayage, port handling, insurance, and export coordination totals.</div>
+          <form id="hub-booking-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="hub-corridor">Corridor</label>
+                <select id="hub-corridor" required></select>
+              </div>
+              <div class="field">
+                <label for="hub-incoterm">Incoterm</label>
+                <select id="hub-incoterm" required></select>
+              </div>
+              <div class="field">
+                <label for="hub-container">Container</label>
+                <select id="hub-container" required></select>
+              </div>
+              <div class="field">
+                <label for="hub-qty">Count</label>
+                <input id="hub-qty" type="number" min="1" max="20" value="1" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="hub-value">Cargo value (USD)</label>
+                <input id="hub-value" type="number" min="500" max="5000000" value="35000" required>
+              </div>
+              <div class="field">
+                <label for="hub-hs">HS code</label>
+                <input id="hub-hs" type="text" maxlength="16" value="6109.10">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="hub-company">Shipper legal name</label>
+                <input id="hub-company" type="text" maxlength="100" placeholder="Saigon Knitwear JSC" required>
+              </div>
+              <div class="field">
+                <label for="hub-email">Dispatch email</label>
+                <input id="hub-email" type="email" maxlength="100" placeholder="exports@saigonknit.vn" required>
+              </div>
+            </div>
+            <button type="submit">Confirm shipment booking</button>
+          </form>
+          <p id="hub-form-status" class="status-banner" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="shipments" aria-labelledby="shipments-heading">
+          <h2 id="shipments-heading">Export shipment ledger</h2>
+          <ul id="hub-shipments-list" class="shipments-list"></ul>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask TradeMesh Multi-Agent Coordinator</h2>
+        <p>The front concierge delegates shipment bookings to <code>booking_specialist</code>, compliance checks to <code>compliance_coordinator</code>, and queries <a href="./carrier/index.html">PacificLine Freight</a> and <a href="./customs/index.html">ASEAN Customs Desk</a> when cross-site ocean freight or EVFTA tariff quotes are needed.</p>
+        <p class="assistant-note">Security &amp; BYOK: add your Otari, OpenRouter, Gemini, or OpenAI key in settings below. Keys stay in browser storage and are never shared with partner websites or saved to this repository.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this stays visible, you can still use the shipment desk above directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings (BYOK)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p id="hub-contact"></p>
+      <p class="note">Open Agentic Web MVP 0.3 Static Deployment · Partner manifests: <a href="./agent-manifest.json">Hub</a> · <a href="./carrier/agent-manifest.json">Carrier</a> · <a href="./customs/agent-manifest.json">Customs</a></p>
+    </footer>
+  </body>
+</html>

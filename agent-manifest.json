@@ -1,0 +1,84 @@
+{
+  "brand": "TradeMesh Export Desk Assistant",
+  "networks": [
+    {
+      "name": "trademesh_desk",
+      "front_man": "trademesh_concierge",
+      "hocon": "./trademesh_desk.network.json",
+      "description": "Coordinate export shipments across corridors, live PacificLine ocean sailings, and ASEAN Customs tariff calculations.",
+      "tags": [
+        "agentified-website",
+        "cross-border-logistics",
+        "trademesh",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Quote 1 x 40HC CIF export from VNSGN to NLRTM for $40,000 cargo and find a matching PacificLine vessel sailing.",
+        "Check EVFTA tariff duty and origin certificate requirements for HS 6109.10 shipped to Rotterdam via ASEAN Customs Desk.",
+        "Confirm a CIF booking on CORR-VN-NL for 1 x 40HC ($35,000, HS 6109.10) under Saigon Knitwear JSC (exports@saigonknit.vn).",
+        "Can you issue an irrevocable bank Letter of Credit or bonded warehouse financing?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://tqthinh704.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Explicit allowlist for federated PacificLine Freight and ASEAN Customs Desk peers only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "trademesh_desk",
+    "front_man": "trademesh_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#254edb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "trademesh_desk",
+        "front_man": "trademesh_concierge",
+        "aliases": [
+          "trademesh_desk",
+          "trademesh_concierge"
+        ],
+        "url": "trademesh_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "quote_shipment",
+      "add_shipment_leg",
+      "place_shipment_booking",
+      "cancel_shipment_booking"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "asean_customs",
+      "front_man": "customs_assistant",
+      "aliases": [
+        "asean_customs",
+        "customs_assistant"
+      ],
+      "url": "asean_customs"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

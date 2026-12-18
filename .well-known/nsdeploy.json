@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trademesh_desk",
+      "front_man": "trademesh_concierge",
+      "aliases": [
+        "trademesh_desk",
+        "trademesh_concierge"
+      ],
+      "url": "trademesh_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
